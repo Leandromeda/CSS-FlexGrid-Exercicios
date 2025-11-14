@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio CSS: Pokémon Flex & Grid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Fundo escuro (cinza-900) */
+            color: #F3F4F6; /* Texto claro (cinza-100) */
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #1F2937; /* Fundo dos cards (cinza-800) */
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .exercise-card {
+            background-color: #374151; /* Fundo do exercício (cinza-700) */
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #4B5563; /* Borda (cinza-600) */
+        }
+        .instructions {
+            font-style: italic;
+            color: #D1D5DB; /* Cor da instrução (cinza-300) */
+            margin-bottom: 1rem;
+            border-left: 4px solid #F87171; /* Destaque vermelho */
+            padding-left: 0.75rem;
+        }
+        .pokemon {
+            width: 100px;
+            height: 100px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border: 2px dashed #6B7280; /* Borda do Pokémon (cinza-500) */
+            background-color: #4B5563; /* Fundo do Pokémon (cinza-600) */
+        }
+        .pokemon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0.375rem;
+        }
+
+        /* Estilo para as instruções de entrega */
+        #delivery-info { 
+            background-color: #1E3A8A; /* Azul escuro */
+            border-left: 4px solid #3B82F6; /* Azul claro */
+            padding: 1.5rem; 
+            border-radius: 0.5rem; 
+            margin-bottom: 2.5rem; 
+            color: #E5E7EB; /* Cinza claro */
+        }
+        #delivery-info ul { 
+            list-style-type: disc; 
+            margin-left: 1.5rem; 
+            margin-top: 1rem; 
+            line-height: 1.6;
+        }
+        #delivery-info code { 
+            background-color: #374151; /* Cinza-700 */
+            padding: 0.2rem 0.4rem; 
+            border-radius: 0.25rem; 
+            font-family: monospace; 
+            font-size: 0.9em;
+        }
+        #delivery-info h3 {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 600; /* font-semibold */
+            color: #FFF;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Animação do Título --- */
+        .animated-title {
+            /* 1. Criamos um gradiente de fundo maior que o texto */
+            background: linear-gradient(
+                90deg, 
+                #F87171, /* Vermelho (Flex) */
+                #FDE68A, /* Amarelo (Pikachu) */
+                #A7F3D0, /* Verde (Bulbasaur) */
+                #3B82F6, /* Azul (Grid) */
+                #F87171  /* Vermelho (Loop) */
+            );
+            background-size: 200% auto; /* O dobro da largura para o gradiente "correr" */
+
+            /* 2. "Cortamos" o fundo para o formato do texto */
+            -webkit-background-clip: text;
+            background-clip: text;
+            
+            /* 3. Ocultamos a cor original do texto para ver o gradiente */
+            color: transparent;
+            
+            /* 4. Aplicamos a animação */
+            animation: gradient-flow 6s linear infinite;
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        /* --- Fim da Animação do Título --- */
+
+
+        /* --- Estilos da Área de Solução --- */
+        
+        /* EX 1: Centralizar Pokémon (Flex) */
+        #ex1 .box {
+            display: flex;
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #52525B;
+            /* SEU CÓDIGO FLEXBOX AQUI */
+            
+        }
+
+        /* EX 2: Espaçar Pokémon (Flex) */
+        #ex2 .box {
+            display: flex;
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #52525B;
+            /* SEU CÓDIGO FLEXBOX AQUI */
+            
+        }
+
+        /* EX 3: Pokémon na Grama (Flex) */
+        #ex3 .box {
+            display: flex;
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #52525B;
+            height: 300px; /* Caixa alta */
+            /* SEU CÓDIGO FLEXBOX AQUI */
+            
+        }
+        
+        /* EX 4: Torre Pokémon (Flex) */
+        #ex4 .box {
+            display: flex;
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #52525B;
+            height: 450px; /* Caixa bem alta */
+            /* SEU CÓDIGO FLEXBOX AQUI */
+            
+        }
+        
+        /* EX 5: Pikachu Foge! (Flex) */
+        #ex5 .box {
+            display: flex;
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #52525B;
+            height: 300px; /* Caixa alta */
+            align-items: flex-start; /* Padrão inicial */
+            /* SEU CÓDIGO FLEXBOX AQUI */
+            
+        }
+        #ex5 .pokemon[alt="Gengar"] {
+            /* SEU CÓDIGO ALIGN-SELF AQUI */
+            
+        }
+
+        /* --- Estilos da Área de Grid --- */
+
+        /* EX 6: Habitat 2x2 (Grid) */
+        #ex6 .habitat {
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #52525B;
+            display: grid;
+            gap: 1rem;
+            /* SEU CÓDIGO GRID AQUI */
+            
+        }
+        
+        /* EX 7: Snorlax Ocupa a Linha (Grid) */
+        #ex7 .habitat {
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #52525B;
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: 1fr 1fr;
+            /* SEU CÓDIGO GRID AQUI */
+        }
+        #ex7 .pokemon[alt="Snorlax"] {
+            /* SEU CÓDIGO GRID-COLUMN AQUI */
+            
+        }
+        
+        /* EX 8: Bulbasaur Ocupa a Coluna (Grid) */
+        #ex8 .habitat {
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #52525B;
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            /* SEU CÓDIGO GRID AQUI */
+        }
+        #ex8 .pokemon[alt="Oddish"] {
+            /* SEU CÓDIGO GRID-ROW AQUI */
+            
+        }
+
+        /* EX 9: Colorindo os Tipos (Grid) */
+        #ex9 .habitat {
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #52525B;
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(4, 1fr);
+        }
+        #ex9 .pokemon[alt="Sentret"],
+        #ex9 .pokemon[alt="Ledyba"] {
+            /* SEU CÓDIGO JUSTIFY-SELF AQUI (centro) */
+            
+        }
+        #ex9 .pokemon[alt="Hoothoot"],
+        #ex9 .pokemon[alt="Spinarak"] {
+            /* SEU CÓDIGO JUSTIFY-SELF AQUI (fim) */
+            
+        }
+        
+        
+        /* EX 10: Centro Pokémon (Grid) */
+        #ex10 .habitat {
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #52525B;
+            display: grid;
+            gap: 1rem;
+            /* Área 3x3 */
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            height: 400px;
+        }
+        #ex10 .pokemon[alt="Articuno"] {
+            /* SEU CÓDIGO GRID-COLUMN/ROW AQUI */
+            
+        }
+        #ex10 .pokemon[alt="Zapdos"] {
+            /* SEU CÓDIGO GRID-COLUMN/ROW AQUI */
+            
+        }
+        #ex10 .pokemon[alt="Moltres"] {
+            /* SEU CÓDIGO GRID-COLUMN/ROW AQUI */
+            
+        }
+
+    </style>
+</head>
+<body class="p-8">
+
+    <div class="container">
+        <h1 class="text-4xl font-bold text-center mb-8 animated-title">Desafio CSS: Treinamento Pokémon</h1>
+        <p class="text-center text-lg text-gray-400 -mt-4 mb-8">Prof. Esp. Leandro Gaudio Rosa</p>
+        
+        <div class="definitions mb-8">
+            <h3 class="text-2xl font-semibold mb-3">O que são Flexbox e Grid?</h3>
+            <p class="text-gray-300 mb-4"><strong>CSS Flexbox:</strong> Pense no Flexbox como uma forma de organizar seus Pokémon em uma <strong>única fila (linha ou coluna)</strong>. Ele é perfeito para dizer se eles devem ficar juntos no centro, espalhados nas bordas, ou alinhados na parte de baixo da caixa.</p>
+            <p class="text-gray-300"><strong>CSS Grid:</strong> Pense no Grid como um <strong>habitat 2D completo</strong> (com linhas <i>e</i> colunas). Com o Grid, você pode criar um viveiro 2x2 ou 3x3 e dizer exatamente em qual célula cada Pokémon deve ficar, ou até fazer um Pokémon grande (como o Snorlax) ocupar várias células de uma vez.</p>
+        </div>
+
+        <div id="delivery-info">
+            <h3>Instruções de Entrega</h3>
+            <p>Siga estes passos para preparar seu projeto para a entrega:</p>
+            <ul>
+                <li>1. Crie uma pasta para este projeto no seu VS Code.</li>
+                <li>2. Para <strong>cada um</strong> dos 10 exercícios, crie um arquivo HTML (ex: <code>ex01.html</code>) e um arquivo CSS (ex: <code>ex01.css</code>) correspondente.</li>
+                <li>3. Dentro de cada arquivo HTML, lembre-se de linkar seu respectivo arquivo CSS usando a tag <code>&lt;link&gt;</code> no <code>&lt;head&gt;</code>.</li>
+                <li>4. Crie uma página principal chamada <code>index.html</code>. Nesta página, crie uma lista com links para cada um dos 10 exercícios.</li>
+                <li>5. Envie todo o projeto para um repositório no GitHub (use GitHub Pages para uma melhor visualização).</li>
+                <li>6. A entrega será a <strong>URL</strong> do seu repositório no GitHub.</li>
+            </ul>
+        </div>
+
+        <!-- ======================= -->
+        <!--     SESSÃO FLEXBOX      -->
+        <!-- ======================= -->
+        <h2 class="text-3xl font-semibold mb-6 border-b-2 border-red-500 pb-2">Parte 1: Flexbox (Organizando a PC Box)</h2>
+
+        <!-- Exercício 1 -->
+        <div class="exercise-card" id="ex1">
+            <h3 class="text-xl font-bold mb-2">Exercício 1: Centralizar na Box</h3>
+            <p class="instructions">Use 'justify-content' para centralizar os 3 Pokémon horizontalmente no meio da caixa.</p>
+            <div class="box">
+                <div class="pokemon"><img src="https://placehold.co/100x100/FDE68A/333?text=Pikachu" alt="Pikachu"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/F5E5C1/333?text=Meowth" alt="Meowth"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/FCD96F/333?text=Psyduck" alt="Psyduck"></div>
+            </div>
+        </div>
+
+        <!-- Exercício 2 -->
+        <div class="exercise-card" id="ex2">
+            <h3 class="text-xl font-bold mb-2">Exercício 2: Espaçar Igualmente</h3>
+            <p class="instructions">Use 'justify-content' para que o primeiro Pokémon fique na borda esquerda, o último na borda direita, e o do meio perfeitamente centralizado.</p>
+            <div class="box">
+                <div class="pokemon"><img src="https://placehold.co/100x100/FCA5A5/333?text=Charmander" alt="Charmander"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/BFDBFE/333?text=Squirtle" alt="Squirtle"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/A7F3D0/333?text=Bulbasaur" alt="Bulbasaur"></div>
+            </div>
+        </div>
+
+        <!-- Exercício 3 -->
+        <div class="exercise-card" id="ex3">
+            <h3 class="text-xl font-bold mb-2">Exercício 3: Pokémon na Grama (Alinhamento Vertical)</h3>
+            <p class="instructions">A caixa é alta! Use 'align-items' para fazer todos os Pokémon descerem para a "grama" (a parte de baixo da caixa).</p>
+            <div class="box">
+                <div class="pokemon"><img src="https://placehold.co/100x100/D2B48C/333?text=Eevee" alt="Eevee"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/F2A872/333?text=Vulpix" alt="Vulpix"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/FBCFE8/333?text=Jigglypuff" alt="Jigglypuff"></div>
+            </div>
+        </div>
+        
+        <!-- Exercício 4 -->
+        <div class="exercise-card" id="ex4">
+            <h3 class="text-xl font-bold mb-2">Exercício 4: Torre Pokémon (Mudando a Direção)</h3>
+            <p class="instructions">Use 'flex-direction' para empilhar os Pokémon verticalmente (um em cima do outro). Depois, use 'justify-content' para espaçá-los igualmente na vertical.</p>
+            <div class="box">
+                <div class="pokemon"><img src="https://placehold.co/100x100/A8A29E/333?text=Machop" alt="Machop"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/B08C6E/333?text=Geodude" alt="Geodude"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/757575/EEE?text=Onix" alt="Onix"></div>
+            </div>
+        </div>
+        
+        <!-- Exercício 5 -->
+        <div class="exercise-card" id="ex5">
+            <h3 class="text-xl font-bold mb-2">Exercício 5: O Gengar Fugitivo! (Alinhamento Individual)</h3>
+            <p class="instructions">O Alakazam e o Haunter devem ficar no topo da caixa (o padrão atual). Use 'align-self' para fazer *apenas* o Gengar descer para o fundo da caixa.</p>
+            <div class="box">
+                <div class="pokemon"><img src="https://placehold.co/100x100/702870/EEE?text=Gengar" alt="Gengar"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/E6B021/333?text=Alakazam" alt="Alakazam"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/A06A9C/EEE?text=Haunter" alt="Haunter"></div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!--      SESSÃO GRID        -->
+        <!-- ======================= -->
+        <h2 class="text-3xl font-semibold mb-6 mt-12 border-b-2 border-blue-500 pb-2">Parte 2: CSS Grid (Montando o Habitat)</h2>
+
+        <!-- Exercício 6 -->
+        <div class="exercise-card" id="ex6">
+            <h3 class="text-xl font-bold mb-2">Exercício 6: Habitat 2x2</h3>
+            <p class="instructions">Use 'grid-template-columns' para organizar os 4 Pokémon em um grid perfeito de 2 colunas e 2 linhas (duas colunas de tamanho igual).</p>
+            <div class="habitat">
+                <div class="pokemon"><img src="https://placehold.co/100x100/E1C16E/333?text=Pidgey" alt="Pidgey"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/C8A2C8/333?text=Rattata" alt="Rattata"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/DDAF97/333?text=Spearow" alt="Spearow"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/A070A1/EEE?text=Ekans" alt="Ekans"></div>
+            </div>
+        </div>
+        
+        <!-- Exercício 7 -->
+        <div class="exercise-card" id="ex7">
+            <h3 class="text-xl font-bold mb-2">Exercício 7: O Snorlax Bloqueia a Passagem (Column Span)</h3>
+            <p class="instructions">O Snorlax é muito grande! Faça o Snorlax ocupar as 2 colunas da primeira linha. Os outros Pokémon devem ficar abaixo dele.</p>
+            <div class="habitat">
+                <div class="pokemon"><img src="https://placehold.co/100x100/9CA3AF/333?text=Snorlax" alt="Snorlax" class="w-full h-auto"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/E4A67B/333?text=Diglett" alt="Diglett"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/9DB7F5/333?text=Zubat" alt="Zubat"></div>
+            </div>
+        </div>
+        
+        <!-- Exercício 8 -->
+        <div class="exercise-card" id="ex8">
+            <h3 class="text-xl font-bold mb-2">Exercício 8: A Videira do Oddish (Row Span)</h3>
+            <p class="instructions">O grid é 2x2. Faça o Oddish ocupar a primeira coluna inteira (as 2 linhas verticalmente). O Gloom e o Vileplume devem se organizar na segunda coluna.</p>
+            <div class="habitat">
+                <div class="pokemon"><img src="https://placehold.co/100x100/90EE90/333?text=Oddish" alt="Oddish" class="h-full w-auto"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/E87A90/333?text=Gloom" alt="Gloom"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/FF69B4/333?text=Vileplume" alt="Vileplume"></div>
+            </div>
+        </div>
+        
+        <!-- Exercício 9 -->
+        <div class="exercise-card" id="ex9">
+            <h3 class="text-xl font-bold mb-2">Exercício 9: Alinhamento no Habitat</h3>
+            <p class="instructions">Este habitat tem 4 colunas. Alinhe os pokémons em suas células:
+                <br> 1. Centralize os Pokémon diurnos (<strong>Sentret</strong> e <strong>Ledyba</strong>).
+                <br> 2. Alinhe os Pokémon noturnos (<strong>Hoothoot</strong> e <strong>Spinarak</strong>) ao final (à direita) de suas células.
+            </p>
+            <div class="habitat">
+                <!-- Sentret e Ledyba devem ficar no centro de suas células -->
+                <div class="pokemon">
+                    <img src="https://placehold.co/100x100/F5DEB3/333?text=Sentret" alt="Sentret">
+                </div>
+                <div class="pokemon">
+                    <img src="https://placehold.co/100x100/FFB6C1/333?text=Ledyba" alt="Ledyba">
+                </div>
+                <!-- Hoothoot e Spinarak devem ficar à direita de suas células -->
+                <div class="pokemon">
+                    <img src="https://placehold.co/100x100/D2B48C/333?text=Hoothoot" alt="Hoothoot">
+                </div>
+                <div class="pokemon">
+                    <img src="https://placehold.co/100x100/99BB88/333?text=Spinarak" alt="Spinarak">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Exercício 10 -->
+        <div class="exercise-card" id="ex10">
+            <h3 class="text-xl font-bold mb-2">Exercício 10: Posicionando os Lendários (Posicionamento Específico)</h3>
+            <p class="instructions">Este é um grid 3x3. Use 'grid-column' e 'grid-row' para posicionar os pássaros lendários em seus locais corretos e com um distanciamento grande para que não duelem desnecessariamente:
+                <br> 1. Coloque <strong>Articuno</strong> no canto superior esquerdo (linha 1, coluna 1).
+                <br> 2. Coloque <strong>Zapdos</strong> exatamente no centro (linha 2, coluna 2).
+                <br> 3. Coloque <strong>Moltres</strong> no canto inferior direito (linha 3, coluna 3).
+            </p>
+            <div class="habitat">
+                <!-- Os Pokémon abaixo fluirão por padrão. Mude o CSS para posicioná-los! -->
+                <div class="pokemon"><img src="https://placehold.co/100x100/ADD8E6/333?text=Articuno" alt="Articuno"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/FFFF00/333?text=Zapdos" alt="Zapdos"></div>
+                <div class="pokemon"><img src="https://placehold.co/100x100/FF4500/EEE?text=Moltres" alt="Moltres"></div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
